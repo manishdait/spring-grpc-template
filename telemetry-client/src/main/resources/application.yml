@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: telemetry-client
+
+server:
+  port: 8081
+
+grpc:
+  client:
+    channels:
+      local:
+        address: localhost:9090

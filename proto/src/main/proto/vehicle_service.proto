@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "org.example.proto";
+
+message VehicleStatus {
+  string vehicle_id = 1;
+  float latitude = 2;
+  float longitude = 3;
+  float speed = 4;
+  PowerSource power_source = 5;
+  int32 battery_level = 6;
+}
+
+enum PowerSource {
+  BATTERY = 0;
+  PETROL = 1;
+  HYBRID = 2;
+}
+
+message TelemetryRequest {
+  string vehicle_id = 1;
+}
+
+message TelemetryResponse {
+  string vehicle_id = 1;
+  float latitude = 2;
+  float longitude = 3;
+  string message = 4;
+}
+
+service TelemetryService {
+  // unary
+  rpc GetVehicleStatus(TelemetryRequest) returns (TelemetryResponse);
+
+  // server streaming
+  rpc ListenVehicleStatus(TelemetryRequest) returns (stream TelemetryResponse);
+}
