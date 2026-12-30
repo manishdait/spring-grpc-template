@@ -1,4 +1,4 @@
-# springboot-grpc-poc
+# spring-grpc-template
 
 This project demonstrates using Protocol Buffers (Protobuf) and SpringBoot.
 
